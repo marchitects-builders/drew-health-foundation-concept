@@ -2,9 +2,7 @@
 (function () {
   const t = document.querySelector('[data-theme-toggle]'),
     r = document.documentElement;
-  let stored = null;
-  try { stored = localStorage.getItem('dhf-theme'); } catch (e) { /* noop */ }
-  let d = stored || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
   r.setAttribute('data-theme', d);
   function setIcon() {
     if (!t) return;
@@ -17,7 +15,6 @@
   if (t) t.addEventListener('click', () => {
     d = d === 'dark' ? 'light' : 'dark';
     r.setAttribute('data-theme', d);
-    try { localStorage.setItem('dhf-theme', d); } catch (e) { /* noop */ }
     setIcon();
   });
 })();
